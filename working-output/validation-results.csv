@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (T08: reset=0 enable=1 input_a=1 input_b=1),expected_output=1,expected_output=1,PASS,Matched row T08 in practice-data.csv; verified via Python script in evidence/validation_log.txt
+T02,Missing or empty input (SYN-01: reset=0 enable=1 input_a= input_b=1),Flag as INVALID/MISSING without silent substitution,Flagged INVALID_MISSING_FIELD (input_a is empty),PASS,Verified via Python validation script in evidence/validation_log.txt
+T03,Constraint violation (SYN-02: reset=0 enable=1 input_a=2 input_b=1),Reject non-binary value violating 1-bit {0;1} domain,Flagged CONSTRAINT_VIOLATION (input_a=2 not in {0;1}),PASS,Verified via Python validation script in evidence/validation_log.txt
